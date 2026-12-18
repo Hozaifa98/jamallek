@@ -49,6 +49,6 @@
 كل دفعة على `main` بتشغّل `.github/workflows/build.yml`:
 
 - نسخة الويب بتتبني وتتنشر على GitHub Pages: https://hozaifa98.github.io/jamallek/
-- أبك release لمعمارية arm64 بيتبنى ويتحفظ كأرتيفاكت اسمه `jamallek-apk` في نفس التشغيل.
+- أبك release لمعمارية arm64 بيتبنى، بيتحفظ كأرتيفاكت اسمه `jamallek-apk`، وبيتنشر على الموقع كمان على لينك مباشر: https://hozaifa98.github.io/jamallek/app/download.apk
 
 الأبك الحالي موقّع بمفتاح الـdebug بتاع Flutter، فبيتثبت على التليفون عادي، لكن جوجل بلاي هيرفضه. لو هننشره على المتجر، لازم مفتاح توقيع خاص.
