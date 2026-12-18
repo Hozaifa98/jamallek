@@ -8,9 +8,8 @@ class AppConfig {
 
   static const String tagline = 'وصفات طبيعية من البيت';
 
-  /// مسار اللوجو جوه assets. سيبيه null لحد ما اللوجو النهائي ييجي،
-  /// وبعدها شغّل: tool/rename.sh "جمالك" path/to/logo.png
-  static const String? logoAsset = null;
+  /// مسار اللوجو جوه assets: علامة جمالك المعتمدة (نفس أيقونة التطبيق).
+  static const String? logoAsset = 'assets/brand/logo-256.png';
 
   static const String version = '0.1.0';
 }

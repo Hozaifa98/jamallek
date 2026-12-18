@@ -25,22 +25,29 @@ class HomeScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: p.surface,
+                if (AppConfig.logoAsset == null)
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: p.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: p.line),
+                    ),
+                    child: Icon(Icons.local_florist_outlined,
+                        color: p.primary, size: 24),
+                  )
+                else
+                  ClipRRect(
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: p.line),
+                    child: Image.asset(
+                      AppConfig.logoAsset!,
+                      width: 46,
+                      height: 46,
+                      fit: BoxFit.cover,
+                      filterQuality: FilterQuality.high,
+                    ),
                   ),
-                  child: AppConfig.logoAsset == null
-                      ? Icon(Icons.local_florist_outlined,
-                          color: p.primary, size: 24)
-                      : Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: Image.asset(AppConfig.logoAsset!),
-                        ),
-                ),
                 const SizedBox(width: 12),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
