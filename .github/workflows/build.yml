@@ -31,7 +31,7 @@ jobs:
           fi
 
   web:
-    needs: check
+    needs: [check, apk]
     if: needs.check.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -50,6 +50,15 @@ jobs:
       - run: flutter pub get
       - name: Build web
         run: flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/"
+      - name: Put the APK on the site
+        uses: actions/download-artifact@v4
+        with:
+          name: jamallek-apk
+          path: build/apk
+      - name: Serve the APK at a plain link
+        run: |
+          mkdir -p build/web/app
+          cp build/apk/app-release.apk build/web/app/download.apk
       - name: Single page fallback
         run: cp build/web/index.html build/web/404.html
       - uses: actions/configure-pages@v5
