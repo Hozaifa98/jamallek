@@ -1,0 +1,37 @@
+{
+    "name": "Jamallek — جمالك",
+    "short_name": "جمالك",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFFBFD",
+    "theme_color": "#D6336C",
+    "description": "وصفات طبيعية من البيت للبشرة والشعر والجسم والبيت.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "lang": "ar",
+    "dir": "rtl"
+}

@@ -1,0 +1,40 @@
+{
+  "groups": [
+    { "id": "basics", "name": "أساسيات" },
+    { "id": "oils", "name": "زيوت ودهون" },
+    { "id": "dairy", "name": "ألبان" },
+    { "id": "grains", "name": "حبوب ونشويات" },
+    { "id": "herbs", "name": "أعشاب وتوابل" },
+    { "id": "fruits", "name": "فواكه وحمضيات" },
+    { "id": "clean", "name": "منظفات" }
+  ],
+  "ingredients": [
+    { "id": "honey", "name": "عسل", "group": "basics", "aliases": ["عسل نحل", "عسل أبيض", "عسل طبيعي"] },
+    { "id": "sugar", "name": "سكر", "group": "basics", "aliases": ["سكر بني", "سكر أبيض"] },
+    { "id": "water", "name": "ماء", "group": "basics", "aliases": ["ميه", "مياه", "مية"] },
+    { "id": "rose-water", "name": "ماء ورد", "group": "basics", "aliases": ["ميه ورد", "ماء الورد"] },
+    { "id": "clay", "name": "طين", "group": "basics", "aliases": ["طفلة", "طين أخضر", "بنتونيت", "طين البحر الميت", "ماسك طين"] },
+    { "id": "egg", "name": "بيض", "group": "basics", "aliases": ["بيضة", "بيض بلدي"] },
+    { "id": "coffee", "name": "قهوة", "group": "basics", "aliases": ["بن", "قهوة مطحونة", "بُن"] },
+    { "id": "glycerin", "name": "جلسرين", "group": "basics", "aliases": ["جلسرين سائل", "جليسرين"] },
+    { "id": "olive-oil", "name": "زيت زيتون", "group": "oils", "aliases": ["زيت زيتون بكر", "زيت الزيتون"] },
+    { "id": "coconut-oil", "name": "زيت جوز الهند", "group": "oils", "aliases": ["زيت جوز هند", "جوز الهند"] },
+    { "id": "almond-oil", "name": "زيت لوز حلو", "group": "oils", "aliases": ["زيت لوز", "زيت اللوز الحلو"] },
+    { "id": "shea", "name": "زبدة شيا", "group": "oils", "aliases": ["شيا", "زبدة الشيا"] },
+    { "id": "yogurt", "name": "زبادي", "group": "dairy", "aliases": ["روب", "زبادى", "زبادي طبيعي"] },
+    { "id": "milk", "name": "لبن", "group": "dairy", "aliases": ["حليب", "لبن حليب"] },
+    { "id": "oats", "name": "شوفان", "group": "grains", "aliases": ["شوفان مطحون", "قرطم"] },
+    { "id": "rice", "name": "أرز", "group": "grains", "aliases": ["رز", "أرز أبيض"] },
+    { "id": "starch", "name": "نشا", "group": "grains", "aliases": ["نشاء", "نشا ذرة"] },
+    { "id": "turmeric", "name": "كركم", "group": "herbs", "aliases": ["كركم مطحون", "عقدة صفراء"] },
+    { "id": "clove", "name": "قرنفل", "group": "herbs", "aliases": ["قرنفل صحيح", "قرنفل حب"] },
+    { "id": "cinnamon", "name": "قرفة", "group": "herbs", "aliases": ["قرفة عود", "دارسين"] },
+    { "id": "garlic", "name": "ثوم", "group": "herbs", "aliases": ["توم", "فص ثوم"] },
+    { "id": "lemon", "name": "ليمون", "group": "fruits", "aliases": ["ليمون بلدي", "عصير ليمون", "قشر ليمون"] },
+    { "id": "orange", "name": "برتقال", "group": "fruits", "aliases": ["قشر برتقال", "برتقان"] },
+    { "id": "aloe", "name": "صبار", "group": "fruits", "aliases": ["ألوفيرا", "جل صبار", "صبار طبيعي"] },
+    { "id": "vinegar", "name": "خل", "group": "clean", "aliases": ["خل أبيض", "خل تفاح"] },
+    { "id": "baking-soda", "name": "صودا خبز", "group": "clean", "aliases": ["بيكربونات", "بيكربونات الصوديوم", "صودا", "بيكنج صودا"] },
+    { "id": "dish-soap", "name": "صابون سائل", "group": "clean", "aliases": ["صابون مواعين", "سائل غسيل الأطباق"] }
+  ]
+}

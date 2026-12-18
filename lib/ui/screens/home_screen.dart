@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+
+import '../../app_config.dart';
+import '../../models/category.dart';
+import '../../models/recipe.dart';
+import '../../state/app_scope.dart';
+import '../theme.dart';
+import '../widgets/recipe_card.dart';
+import '../widgets/warnings_box.dart';
+import 'category_screen.dart';
+import 'recipe_screen.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final repo = AppScope.repoOf(context);
+    final p = Palette.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: p.surface,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: p.line),
+                  ),
+                  child: AppConfig.logoAsset == null
+                      ? Icon(Icons.local_florist_outlined,
+                          color: p.primary, size: 24)
+                      : Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Image.asset(AppConfig.logoAsset!),
+                        ),
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(AppConfig.appName,
+                        style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            color: p.ink)),
+                    const SizedBox(height: 2),
+                    Text(AppConfig.tagline,
+                        style: TextStyle(fontSize: 12.5, color: p.muted)),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            SafetyNote(text: repo.safety),
+            const SizedBox(height: 22),
+            Text('اختاري بابك',
+                style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink)),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.15,
+              children: [
+                for (final category in kCategories)
+                  _CategoryTile(
+                    category: category,
+                    count: repo.countIn(category.id),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CategoryScreen(category: category),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('كل الوصفات',
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink)),
+                Text('${repo.recipes.length} وصفة',
+                    style: TextStyle(fontSize: 12.5, color: p.muted)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (final Recipe recipe in repo.recipes) ...[
+              RecipeCard(
+                recipe: recipe,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => RecipeScreen(recipe: recipe)),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  final Category category;
+  final int count;
+  final VoidCallback onTap;
+
+  const _CategoryTile({
+    required this.category,
+    required this.count,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final accent = category.accent(Theme.of(context).brightness);
+
+    return Material(
+      color: p.surface,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: p.line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(category.icon, color: accent, size: 26),
+              const Spacer(),
+              Text(category.name,
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: p.ink)),
+              const SizedBox(height: 2),
+              Text(category.subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 11.5, color: p.muted)),
+              const SizedBox(height: 4),
+              Text('$count وصفات',
+                  style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
+                      color: accent)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
