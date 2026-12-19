@@ -4,6 +4,7 @@ import '../../app_config.dart';
 import '../../models/category.dart';
 import '../../models/recipe.dart';
 import '../../state/app_scope.dart';
+import '../root_shell.dart';
 import '../theme.dart';
 import '../widgets/recipe_card.dart';
 import '../widgets/warnings_box.dart';
@@ -105,7 +106,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            for (final Recipe recipe in repo.recipes) ...[
+            for (final Recipe recipe in repo.recipes.take(3)) ...[
               RecipeCard(
                 recipe: recipe,
                 onTap: () => Navigator.of(context).push(
@@ -113,6 +114,37 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
+            ],
+            if (repo.recipes.length > 3) ...[
+              const SizedBox(height: 2),
+              Material(
+                color: p.card,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => ShellScope.of(context)?.openAllRecipes(),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: p.line),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.expand_more, size: 20, color: p.deep),
+                        const SizedBox(width: 6),
+                        Text('للمزيد',
+                            style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: p.deep)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
             const SizedBox(height: 14),
             SafetyNote(text: repo.safety),

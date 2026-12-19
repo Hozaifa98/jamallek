@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/all_recipes_screen.dart';
 import 'screens/favourites_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
@@ -13,26 +14,43 @@ class RootShell extends StatefulWidget {
   State<RootShell> createState() => _RootShellState();
 }
 
-class _RootShellState extends State<RootShell> {
-  int _index = 0;
+class ShellScope extends InheritedWidget {
+  final VoidCallback openAllRecipes;
 
-  static const _screens = [
-    HomeScreen(),
-    SearchScreen(),
-    FavouritesScreen(),
-    SettingsScreen(),
-  ];
+  const ShellScope({super.key, required this.openAllRecipes, required super.child});
+
+  static ShellScope? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ShellScope>();
+
+  @override
+  bool updateShouldNotify(ShellScope oldWidget) => false;
+}
+
+class _RootShellState extends State<RootShell> {
+  static const int _allRecipesIndex = 4;
+  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    return Scaffold(
-      body: IndexedStack(index: _index, children: _screens),
+    return ShellScope(
+      openAllRecipes: () => setState(() => _index = _allRecipesIndex),
+      child: Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: [
+          const HomeScreen(),
+          const SearchScreen(),
+          const FavouritesScreen(),
+          const SettingsScreen(),
+          AllRecipesScreen(onBack: () => setState(() => _index = 0)),
+        ],
+      ),
       bottomNavigationBar: Container(
         decoration:
             BoxDecoration(border: Border(top: BorderSide(color: p.line))),
         child: NavigationBar(
-          selectedIndex: _index,
+          selectedIndex: _index == _allRecipesIndex ? 0 : _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: const [
             NavigationDestination(
@@ -53,6 +71,7 @@ class _RootShellState extends State<RootShell> {
                 label: 'إعدادات'),
           ],
         ),
+      ),
       ),
     );
   }
