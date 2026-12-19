@@ -22,6 +22,12 @@ class Category {
       brightness == Brightness.dark ? darkAccent : lightAccent;
 }
 
+/// أيقونة سبراي التنظيف من Material Symbols (مش موجودة في Icons الافتراضية).
+class AppIcons {
+  static const IconData spray =
+      IconData(0xE995, fontFamily: 'MaterialSymbolsSpray');
+}
+
 const List<Category> kCategories = [
   Category(
     id: 'skin',
@@ -35,7 +41,7 @@ const List<Category> kCategories = [
     id: 'hair',
     name: 'شعرك',
     subtitle: 'زيوت وماسكات وتنعيم',
-    icon: Icons.auto_awesome_outlined,
+    icon: Icons.face_3_outlined,
     lightAccent: Color(0xFFA8557F),
     darkAccent: Color(0xFFE58AB4),
   ),
@@ -51,7 +57,7 @@ const List<Category> kCategories = [
     id: 'home',
     name: 'البيت',
     subtitle: 'تنظيف وريحة حلوة',
-    icon: Icons.cleaning_services_outlined,
+    icon: AppIcons.spray,
     lightAccent: Color(0xFF8A1E4A),
     darkAccent: Color(0xFFD98CAE),
   ),

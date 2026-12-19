@@ -6,7 +6,6 @@ import '../../models/recipe.dart';
 import '../../state/app_scope.dart';
 import '../root_shell.dart';
 import '../theme.dart';
-import '../widgets/hair_icon.dart';
 import '../widgets/recipe_card.dart';
 import '../widgets/warnings_box.dart';
 import 'category_screen.dart';
@@ -157,12 +156,7 @@ class HomeScreen extends StatelessWidget {
 }
 
 Widget _categoryIcon(Category category, Color accent) {
-  switch (category.id) {
-    case 'hair':
-      return HairIcon(size: 34, color: accent);
-    default:
-      return Icon(category.icon, color: accent, size: 34);
-  }
+  return Icon(category.icon, color: accent, size: 44);
 }
 
 class _CategoryTile extends StatelessWidget {
