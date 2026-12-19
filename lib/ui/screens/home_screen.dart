@@ -221,7 +221,7 @@ class _CategoryTile extends StatelessWidget {
                       color: p.ink)),
               const SizedBox(height: 2),
               Text(category.subtitle,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.5, color: p.muted)),
               const SizedBox(height: 4),
