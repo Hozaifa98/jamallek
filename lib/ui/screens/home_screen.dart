@@ -156,6 +156,19 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+Widget _categoryIcon(Category category, Color accent) {
+  switch (category.id) {
+    case 'hair':
+      return HairIcon(size: 26, color: accent);
+    case 'skin':
+      return DropIcon(size: 26, color: accent);
+    case 'body':
+      return BodyIcon(size: 26, color: accent);
+    default:
+      return Icon(category.icon, color: accent, size: 26);
+  }
+}
+
 class _CategoryTile extends StatelessWidget {
   final Category category;
   final int count;
@@ -187,9 +200,7 @@ class _CategoryTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              category.id == 'hair'
-                  ? HairIcon(size: 26, color: accent)
-                  : Icon(category.icon, color: accent, size: 26),
+              _categoryIcon(category, accent),
               const Spacer(),
               Text(category.name,
                   style: TextStyle(
