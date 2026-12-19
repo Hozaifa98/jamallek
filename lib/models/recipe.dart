@@ -29,6 +29,9 @@ class Recipe {
   final List<String> steps;
   final int minutes;
   final int timesPerWeek;
+
+  /// نص اختياري بيستبدل التسمية المحسوبة (مثلاً «كل شهر» بدل «مرة في الأسبوع»).
+  final String? frequency;
   final List<String> warnings;
 
   const Recipe({
@@ -40,6 +43,7 @@ class Recipe {
     required this.steps,
     required this.minutes,
     required this.timesPerWeek,
+    this.frequency,
     required this.warnings,
   });
 
@@ -54,6 +58,9 @@ class Recipe {
         steps: (json['steps'] as List).cast<String>(),
         minutes: (json['minutes'] as num).toInt(),
         timesPerWeek: (json['timesPerWeek'] as num).toInt(),
+        frequency: (json['frequency'] as String?)?.trim().isEmpty ?? true
+            ? null
+            : (json['frequency'] as String).trim(),
         warnings: (json['warnings'] as List?)?.cast<String>() ?? const [],
       );
 

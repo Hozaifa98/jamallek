@@ -54,7 +54,7 @@ class RecipeScreen extends StatelessWidget {
               _MetaChip(icon: Icons.schedule, label: minutesLabel(recipe.minutes)),
               _MetaChip(
                   icon: Icons.repeat,
-                  label: timesPerWeekLabel(recipe.timesPerWeek)),
+                  label: recipe.frequency ?? timesPerWeekLabel(recipe.timesPerWeek)),
             ],
           ),
           const SizedBox(height: 22),

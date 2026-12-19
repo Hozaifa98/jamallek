@@ -81,7 +81,7 @@ class RecipeCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Flexible(
                           child: Text(
-                            timesPerWeekLabel(recipe.timesPerWeek),
+                            recipe.frequency ?? timesPerWeekLabel(recipe.timesPerWeek),
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(fontSize: 12, color: p.muted),
                           ),
