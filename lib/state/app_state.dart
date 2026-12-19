@@ -9,7 +9,7 @@ class AppState extends ChangeNotifier {
 
   Set<String> favourites = <String>{};
   double fontScale = 1.0;
-  ThemeMode themeMode = ThemeMode.system;
+  ThemeMode themeMode = ThemeMode.light;
 
   SharedPreferences? _prefs;
 
@@ -56,7 +56,8 @@ class AppState extends ChangeNotifier {
       case 'dark':
         return ThemeMode.dark;
       default:
-        return ThemeMode.system;
+        // أي قيمة قديمة (منها 'system') بترجع للفاتح.
+        return ThemeMode.light;
     }
   }
 }

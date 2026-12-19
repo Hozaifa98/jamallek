@@ -18,7 +18,6 @@ class SettingsScreen extends StatelessWidget {
     final themes = <(ThemeMode, String)>[
       (ThemeMode.light, 'فاتح'),
       (ThemeMode.dark, 'غامق'),
-      (ThemeMode.system, 'حسب التليفون'),
     ];
 
     final sizes = <(String, double)>[
@@ -48,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('شكل التطبيق',
+                  Text('الأوضاع',
                       style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
