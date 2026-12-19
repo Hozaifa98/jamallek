@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جمالك — وصفات طبيعية من البيت</title>
-<meta name="description" content="تطبيق جمالك: ٢٠٤ وصفة طبيعية للبشرة والشعر والجسم والبيت، بمكونات من مطبخك، بالعربي.">
+<meta name="description" content="تطبيق جمالك: وصفات طبيعية للبشرة والشعر والجسم والبيت، بمكونات من مطبخك، بالعربي.">
 <meta name="theme-color" content="#D6336C">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icons/mark-192.png">
@@ -24,7 +24,7 @@
   </header>
 
   <section class="about" aria-label="التطبيق بيعمل إيه">
-    <p>٢٠٤ وصفة طبيعية مقسّمة على أربعة أبواب: البشرة، الشعر، الجسم، والبيت.</p>
+    <p>وصفات طبيعية مقسّمة على أبواب: البشرة، الشعر، الجسم، والبيت.</p>
     <p>كل وصفة فيها المقادير والخطوات والوقت اللي بتاخده، وتحذير لو فيها حاجة مش مناسبة لنوع بشرتك أو شعرك.</p>
     <p>دوّري بمكوّن موجود عندك، واحفظي اللي يعجبك في المفضلة.</p>
   </section>
@@ -46,7 +46,7 @@
   <section class="actions">
     <div class="cta">
       <a class="btn primary" href="app/download.apk" download="jamallek.apk">تحميل التطبيق للأندرويد</a>
-      <p class="size" id="apk-size">حوالي 21 ميجا</p>
+      <p class="size" id="apk-size">تحميل مباشر</p>
     </div>
     <a class="btn secondary" href="app/">جرّبه في المتصفح</a>
     <p class="note">
@@ -66,7 +66,10 @@
     .then(function (r) {
       var n = Number(r.headers.get('content-length'));
       if (n > 1000000) {
-        document.getElementById('apk-size').textContent = (n / 1048576).toFixed(1) + ' ميجابايت';
+        var size = (n / 1048576).toFixed(1).replace(/[0-9]/g, function (d) {
+          return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
+        });
+        document.getElementById('apk-size').textContent = size + ' ميجابايت';
       }
     })
     .catch(function () {});
