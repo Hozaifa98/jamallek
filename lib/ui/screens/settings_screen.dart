@@ -15,6 +15,12 @@ class SettingsScreen extends StatelessWidget {
     final repo = AppScope.repoOf(context);
     final p = Palette.of(context);
 
+    final themes = <(ThemeMode, String)>[
+      (ThemeMode.light, 'فاتح'),
+      (ThemeMode.dark, 'غامق'),
+      (ThemeMode.system, 'حسب التليفون'),
+    ];
+
     final sizes = <(String, double)>[
       ('صغير', 0.9),
       ('عادي', 1.0),
@@ -32,6 +38,71 @@ class SettingsScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: p.ink)),
             const SizedBox(height: 18),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: p.line),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('شكل التطبيق',
+                      style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink)),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      for (final theme in themes) ...[
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: Material(
+                              color: state.themeMode == theme.$1
+                                  ? p.primary.withValues(alpha: 0.12)
+                                  : p.bg,
+                              borderRadius: BorderRadius.circular(12),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () => state.setThemeMode(theme.$1),
+                                child: Container(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: state.themeMode == theme.$1
+                                          ? p.primary
+                                          : p.line,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    theme.$2,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      color: state.themeMode == theme.$1
+                                          ? p.deep
+                                          : p.ink,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(

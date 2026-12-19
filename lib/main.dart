@@ -34,7 +34,7 @@ class JamallekApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),
-          themeMode: ThemeMode.system,
+          themeMode: state.themeMode,
           locale: const Locale('ar', 'EG'),
           supportedLocales: const [Locale('ar', 'EG'), Locale('ar')],
           localizationsDelegates: const [
