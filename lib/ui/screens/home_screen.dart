@@ -12,13 +12,39 @@ import '../widgets/warnings_box.dart';
 import 'category_screen.dart';
 import 'recipe_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+/// الوصفات العشرة الثابتة في «أهم الوصفات»، بالترتيب المعتمد.
+const List<String> kImportantRecipeIds = <String>[
+  'skin-clay-mask',
+  'skin-oats-milk',
+  'skin-yogurt-turmeric',
+  'body-sugar-scrub',
+  'hair-egg-yolk',
+  'hair-banana',
+  'body-hand-oat-mask',
+  'body-coffee-scrub',
+  'skin-honey-lips',
+  'home-drain-fizz',
+];
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _showAllImportant = false;
 
   @override
   Widget build(BuildContext context) {
     final repo = AppScope.repoOf(context);
     final p = Palette.of(context);
+    final important = <Recipe>[
+      for (final String id in kImportantRecipeIds)
+        ...repo.recipes.where((Recipe r) => r.id == id).take(1),
+    ];
+    final shown = _showAllImportant ? important : important.take(5).toList();
 
     Widget _tile(Category category) => _CategoryTile(
           category: category,
@@ -110,7 +136,7 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Flexible(
-                  child: Text('كل الوصفات',
+                  child: Text('أهم الوصفات',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -120,7 +146,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(recipeCountLabel(repo.recipes.length),
+                  child: Text(recipeCountLabel(important.length),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12.5, color: p.muted)),
@@ -128,23 +154,25 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            for (final Recipe recipe in repo.recipes.take(3)) ...[
+            for (final Recipe recipe in shown) ...[
               RecipeCard(
                 recipe: recipe,
+                important: true,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => RecipeScreen(recipe: recipe)),
                 ),
               ),
               const SizedBox(height: 10),
             ],
-            if (repo.recipes.length > 3) ...[
+            if (important.length > 5) ...[
               const SizedBox(height: 2),
               Material(
                 color: p.card,
                 borderRadius: BorderRadius.circular(14),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(14),
-                  onTap: () => ShellScope.of(context)?.openAllRecipes(),
+                  onTap: () =>
+                      setState(() => _showAllImportant = !_showAllImportant),
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     alignment: Alignment.center,
@@ -155,7 +183,12 @@ class HomeScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.expand_more, size: 20, color: p.deep),
+                        Icon(
+                            _showAllImportant
+                                ? Icons.expand_less
+                                : Icons.expand_more,
+                            size: 20,
+                            color: p.deep),
                         const SizedBox(width: 6),
                         Text('للمزيد',
                             style: TextStyle(
