@@ -29,8 +29,8 @@ class HomeScreen extends StatelessWidget {
               children: [
                 if (AppConfig.logoAsset == null)
                   Container(
-                    width: 46,
-                    height: 46,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
                       color: p.surface,
                       borderRadius: BorderRadius.circular(14),
@@ -41,11 +41,11 @@ class HomeScreen extends StatelessWidget {
                   )
                 else
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     child: Image.asset(
                       AppConfig.logoAsset!,
-                      width: 46,
-                      height: 46,
+                      width: 40,
+                      height: 40,
                       fit: BoxFit.cover,
                       filterQuality: FilterQuality.high,
                     ),
