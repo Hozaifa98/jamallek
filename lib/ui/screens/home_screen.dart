@@ -65,8 +65,6 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            SafetyNote(text: repo.safety),
-            const SizedBox(height: 22),
             Text('اختاري قسمك',
                 style: TextStyle(
                     fontSize: 17,
@@ -116,6 +114,8 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
+            const SizedBox(height: 14),
+            SafetyNote(text: repo.safety),
           ],
         ),
       ),
