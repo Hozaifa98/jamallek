@@ -20,6 +20,16 @@ class HomeScreen extends StatelessWidget {
     final repo = AppScope.repoOf(context);
     final p = Palette.of(context);
 
+    Widget _tile(Category category) => _CategoryTile(
+          category: category,
+          count: repo.countIn(category.id),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => CategoryScreen(category: category),
+            ),
+          ),
+        );
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -51,18 +61,24 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(AppConfig.appName,
-                        style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: p.ink)),
-                    const SizedBox(height: 2),
-                    Text(AppConfig.tagline,
-                        style: TextStyle(fontSize: 12.5, color: p.muted)),
-                  ],
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(AppConfig.appName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: p.ink)),
+                      const SizedBox(height: 2),
+                      Text(AppConfig.tagline,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 12.5, color: p.muted)),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -73,37 +89,42 @@ class HomeScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: p.ink)),
             const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.15,
-              children: [
-                for (final category in kCategories)
-                  _CategoryTile(
-                    category: category,
-                    count: repo.countIn(category.id),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => CategoryScreen(category: category),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            for (var i = 0; i < kCategories.length; i += 2) ...[
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _tile(kCategories[i])),
+                    const SizedBox(width: 12),
+                    if (i + 1 < kCategories.length)
+                      Expanded(child: _tile(kCategories[i + 1]))
+                    else
+                      const Spacer(),
+                  ],
+                ),
+              ),
+              if (i + 2 < kCategories.length) const SizedBox(height: 12),
+            ],
             const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('كل الوصفات',
-                    style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: p.ink)),
-                Text(recipeCountLabel(repo.recipes.length),
-                    style: TextStyle(fontSize: 12.5, color: p.muted)),
+                Flexible(
+                  child: Text('كل الوصفات',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink)),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(recipeCountLabel(repo.recipes.length),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12.5, color: p.muted)),
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -192,7 +213,7 @@ class _CategoryTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _categoryIcon(category, accent),
-              const Spacer(),
+              const SizedBox(height: 10),
               Text(category.name,
                   style: TextStyle(
                       fontSize: 18,
