@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../logic/search.dart';
 import '../../models/ingredient.dart';
 import '../../state/app_scope.dart';
+import '../format.dart';
 import '../theme.dart';
 import '../widgets/recipe_card.dart';
 import 'recipe_screen.dart';
@@ -103,7 +104,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 const SizedBox(height: 14),
               ],
               Text(
-                hits.isEmpty ? 'مفيش وصفة بالمكونات دي' : '${hits.length} وصفة',
+                hits.isEmpty ? 'مفيش وصفة بالمكونات دي' : recipeCountLabel(hits.length),
                 style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,

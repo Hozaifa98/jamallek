@@ -186,7 +186,7 @@ class _IngredientRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: p.line),
             ),
-            child: Text('${ingredient.quantity} ${ingredient.unit}',
+            child: Text(ingredientLabel(ingredient.quantity, ingredient.unit),
                 style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w500,

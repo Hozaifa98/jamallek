@@ -40,7 +40,7 @@ const List<Category> kCategories = [
   Category(
     id: 'hair',
     name: 'شعرك',
-    subtitle: 'زيوت وماسكات وتنعيم',
+    subtitle: 'زيوت وتنعيم',
     icon: Icons.face_3_outlined,
     lightAccent: Color(0xFFA8557F),
     darkAccent: Color(0xFFE58AB4),

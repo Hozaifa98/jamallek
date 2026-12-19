@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/category.dart';
 import '../../state/app_scope.dart';
+import '../format.dart';
 import '../theme.dart';
 import '../widgets/recipe_card.dart';
 import 'recipe_screen.dart';
@@ -27,7 +28,7 @@ class CategoryScreen extends StatelessWidget {
             children: [
               Icon(category.icon, color: accent, size: 18),
               const SizedBox(width: 6),
-              Text('${recipes.length} وصفة في ${category.name}',
+              Text('${recipeCountLabel(recipes.length)} في ${category.name}',
                   style: TextStyle(fontSize: 13, color: p.muted)),
             ],
           ),

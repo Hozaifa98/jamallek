@@ -37,7 +37,7 @@ class AllRecipesScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: p.ink)),
                 const Spacer(),
-                Text('${repo.recipes.length} وصفة',
+                Text(recipeCountLabel(repo.recipes.length),
                     style: TextStyle(fontSize: 12.5, color: p.muted)),
               ],
             ),

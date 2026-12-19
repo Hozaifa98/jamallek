@@ -5,6 +5,7 @@ import '../../models/category.dart';
 import '../../models/recipe.dart';
 import '../../state/app_scope.dart';
 import '../root_shell.dart';
+import '../format.dart';
 import '../theme.dart';
 import '../widgets/recipe_card.dart';
 import '../widgets/warnings_box.dart';
@@ -101,7 +102,7 @@ class HomeScreen extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: p.ink)),
-                Text('${repo.recipes.length} وصفة',
+                Text(recipeCountLabel(repo.recipes.length),
                     style: TextStyle(fontSize: 12.5, color: p.muted)),
               ],
             ),
@@ -203,7 +204,7 @@ class _CategoryTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.5, color: p.muted)),
               const SizedBox(height: 4),
-              Text('$count وصفات',
+              Text(recipeCountLabel(count),
                   style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
