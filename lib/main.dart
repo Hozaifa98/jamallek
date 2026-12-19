@@ -48,7 +48,9 @@ class JamallekApp extends StatelessWidget {
               textDirection: TextDirection.rtl,
               child: MediaQuery(
                 data: media.copyWith(
-                  textScaler: TextScaler.linear(state.fontScale),
+                  // بنضرب مقاس النظام في مقاس التطبيق بدل ما نستبدله.
+                  textScaler: TextScaler.linear(
+                      media.textScaler.scale(1.0) * state.fontScale),
                 ),
                 child: child ?? const SizedBox.shrink(),
               ),

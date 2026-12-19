@@ -33,6 +33,19 @@ class CategoryScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
+          if (recipes.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 40),
+              child: Column(
+                children: [
+                  Icon(Icons.spa_outlined, size: 40, color: p.line),
+                  const SizedBox(height: 12),
+                  Text('لسه مفيش وصفات في ${category.name}.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 14, color: p.muted)),
+                ],
+              ),
+            ),
           for (final recipe in recipes) ...[
             RecipeCard(
               recipe: recipe,
