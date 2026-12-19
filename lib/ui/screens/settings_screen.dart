@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('الأوضاع',
+                  Text('الوضع',
                       style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
