@@ -159,13 +159,9 @@ class HomeScreen extends StatelessWidget {
 Widget _categoryIcon(Category category, Color accent) {
   switch (category.id) {
     case 'hair':
-      return HairIcon(size: 26, color: accent);
-    case 'skin':
-      return DropIcon(size: 26, color: accent);
-    case 'body':
-      return BodyIcon(size: 26, color: accent);
+      return HairIcon(size: 34, color: accent);
     default:
-      return Icon(category.icon, color: accent, size: 26);
+      return Icon(category.icon, color: accent, size: 34);
   }
 }
 

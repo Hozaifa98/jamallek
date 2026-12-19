@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// وش بشعر، بنفس سماكة خطوط أيقونات ماتيريال (خط رفيع).
+/// وش جانبي بشعر، بنفس لغة شعار التطبيق (خط رفيع 1.9).
 class HairIcon extends StatelessWidget {
   final double size;
   final Color color;
@@ -31,32 +31,35 @@ class _HairPainter extends CustomPainter {
     final Paint line = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.55
+      ..strokeWidth = 1.9
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    // الوش
-    canvas.drawOval(const Rect.fromLTRB(8.3, 9.4, 15.7, 18.4), line);
+    // الوش في وضع جانبي: جبهة، أنف، شفة، دقن، فك
+    final Path face = Path()
+      ..moveTo(13.8, 4.4)
+      ..cubicTo(15.6, 4.8, 16.6, 6.6, 16.7, 8.4)
+      ..cubicTo(16.7, 8.9, 17.5, 9.6, 16.7, 10.0)
+      ..cubicTo(16.2, 10.3, 16.6, 10.9, 16.0, 11.3)
+      ..cubicTo(16.3, 11.9, 15.9, 12.4, 15.0, 12.7)
+      ..cubicTo(14.0, 13.1, 12.8, 13.6, 11.9, 14.4)
+      ..lineTo(11.9, 16.4);
+    canvas.drawPath(face, line);
 
-    // الشعر: قوس من فوق ونازل على الجانبين
+    // الشعر: كتلة فوق الراس ونازلة ورا الكتف
     final Path hair = Path()
-      ..moveTo(6.0, 17.4)
-      ..cubicTo(5.3, 9.4, 7.9, 3.0, 12, 3.0)
-      ..cubicTo(16.1, 3.0, 18.7, 9.4, 18.0, 17.4);
+      ..moveTo(13.8, 4.4)
+      ..cubicTo(10.4, 4.4, 6.4, 6.0, 5.4, 9.6)
+      ..cubicTo(4.6, 12.8, 5.6, 16.0, 6.2, 19.4)
+      ..cubicTo(8.2, 19.0, 8.6, 16.6, 8.6, 14.0)
+      ..cubicTo(8.6, 10.6, 9.6, 6.4, 13.8, 4.4);
     canvas.drawPath(hair, line);
 
-    // خط الشعر فوق الجبهة
-    final Path fringe = Path()
-      ..moveTo(8.2, 8.9)
-      ..cubicTo(10.3, 7.0, 13.7, 7.0, 15.8, 8.9);
-    canvas.drawPath(fringe, line);
-
-    // العينين
-    final Paint dot = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(const Offset(10.6, 13.65), 0.45, dot);
-    canvas.drawCircle(const Offset(13.4, 13.65), 0.45, dot);
+    // خصلة جوّه كتلة الشعر
+    final Path strand = Path()
+      ..moveTo(8.6, 13.2)
+      ..cubicTo(8.0, 16.0, 7.6, 17.6, 7.4, 18.8);
+    canvas.drawPath(strand, line);
 
     canvas.restore();
   }
