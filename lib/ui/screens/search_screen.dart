@@ -85,7 +85,11 @@ class _SearchScreenState extends State<SearchScreen> {
                     _Chip(
                       label: ing.name,
                       onTap: () {
-                        _controller.text = ing.name;
+                        _controller.value = TextEditingValue(
+                          text: ing.name,
+                          selection: TextSelection.collapsed(
+                              offset: ing.name.length),
+                        );
                         _run(ing.name);
                       },
                     ),

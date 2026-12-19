@@ -27,14 +27,19 @@ class ShellScope extends InheritedWidget {
 }
 
 class _RootShellState extends State<RootShell> {
-  static const int _allRecipesIndex = 4;
   int _index = 0;
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     return ShellScope(
-      openAllRecipes: () => setState(() => _index = _allRecipesIndex),
+      openAllRecipes: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AllRecipesScreen(
+            onBack: () => Navigator.of(context).pop(),
+          ),
+        ),
+      ),
       child: Scaffold(
       body: IndexedStack(
         index: _index,
@@ -43,14 +48,13 @@ class _RootShellState extends State<RootShell> {
           const SearchScreen(),
           const FavouritesScreen(),
           const SettingsScreen(),
-          AllRecipesScreen(onBack: () => setState(() => _index = 0)),
         ],
       ),
       bottomNavigationBar: Container(
         decoration:
             BoxDecoration(border: Border(top: BorderSide(color: p.line))),
         child: NavigationBar(
-          selectedIndex: _index == _allRecipesIndex ? 0 : _index,
+          selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: const [
             NavigationDestination(
