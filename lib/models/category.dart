@@ -33,7 +33,7 @@ const List<Category> kCategories = [
     id: 'skin',
     name: 'بشرتك',
     subtitle: 'ماسكات وتنظيف وتفتيح',
-    icon: Icons.spa_outlined,
+    icon: Icons.water_drop_outlined,
     lightAccent: Color(0xFFD6336C),
     darkAccent: Color(0xFFF2558C),
   ),
