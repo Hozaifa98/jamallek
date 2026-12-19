@@ -69,8 +69,13 @@ class RecipeCard extends StatelessWidget {
                       children: [
                         Icon(Icons.schedule, size: 14, color: p.muted),
                         const SizedBox(width: 4),
-                        Text(minutesLabel(recipe.minutes),
-                            style: TextStyle(fontSize: 12, color: p.muted)),
+                        Flexible(
+                          child: Text(minutesLabel(recipe.minutes),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  TextStyle(fontSize: 12, color: p.muted)),
+                        ),
                         const SizedBox(width: 12),
                         Icon(Icons.repeat, size: 14, color: p.muted),
                         const SizedBox(width: 4),
