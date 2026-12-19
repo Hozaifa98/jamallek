@@ -44,11 +44,6 @@ class AboutScreen extends StatelessWidget {
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: p.ink)),
-          const SizedBox(height: 6),
-          Text(
-            'التطبيق مبني على كود مفتوح المصدر، والتراخيص بتاعة كل جزء مكتوبة تحت.',
-            style: TextStyle(fontSize: 13, color: p.muted, height: 1.6),
-          ),
           const SizedBox(height: 12),
           const _LicenseTile(
             title: 'الكود الأساسي — morphcook-refined',
