@@ -6,6 +6,7 @@ import '../../models/recipe.dart';
 import '../../state/app_scope.dart';
 import '../root_shell.dart';
 import '../theme.dart';
+import '../widgets/hair_icon.dart';
 import '../widgets/recipe_card.dart';
 import '../widgets/warnings_box.dart';
 import 'category_screen.dart';
@@ -186,7 +187,9 @@ class _CategoryTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(category.icon, color: accent, size: 26),
+              category.id == 'hair'
+                  ? HairIcon(size: 26, color: accent)
+                  : Icon(category.icon, color: accent, size: 26),
               const Spacer(),
               Text(category.name,
                   style: TextStyle(
