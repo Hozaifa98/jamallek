@@ -186,7 +186,7 @@ class SettingsScreen extends StatelessWidget {
             Center(
               child: Text(
                 '${AppConfig.appName} — نسخة ${arNum(AppConfig.version)}'
-                '\n${repo.recipes.length} وصفة',
+                '\n${recipeCountLabel(repo.recipes.length)}',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: p.muted, height: 1.8),
               ),
