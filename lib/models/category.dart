@@ -22,12 +22,6 @@ class Category {
       brightness == Brightness.dark ? darkAccent : lightAccent;
 }
 
-/// أيقونة سبراي التنظيف من Material Symbols (مش موجودة في Icons الافتراضية).
-class AppIcons {
-  static const IconData spray =
-      IconData(0xE995, fontFamily: 'MaterialSymbolsSpray');
-}
-
 const List<Category> kCategories = [
   Category(
     id: 'skin',
@@ -57,7 +51,7 @@ const List<Category> kCategories = [
     id: 'home',
     name: 'البيت',
     subtitle: 'تنظيف وريحة حلوة',
-    icon: AppIcons.spray,
+    icon: Icons.cleaning_services_outlined,
     lightAccent: Color(0xFF8A1E4A),
     darkAccent: Color(0xFFD98CAE),
   ),

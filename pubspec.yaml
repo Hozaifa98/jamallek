@@ -23,9 +23,6 @@ flutter:
     - assets/data/
     - assets/licenses/
   fonts:
-    - family: MaterialSymbolsSpray
-      fonts:
-        - asset: assets/fonts/MaterialSymbolsSpray.ttf
     - family: PlexArabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
