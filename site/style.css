@@ -1,0 +1,156 @@
+@font-face {
+  font-family: 'PlexArabic';
+  src: url('fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PlexArabic';
+  src: url('fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #FFFBFD;
+  --surface: #FDF0F5;
+  --card: #FFFFFF;
+  --ink: #8A1E4A;
+  --muted: #6B4A57;
+  --primary: #D6336C;
+  --line: #F3DCE6;
+  --warn-bg: #FFF4E8;
+  --warn-ink: #7A4512;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: 'PlexArabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 26px 20px 34px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tag {
+  margin: 5px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.about {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 15.5px;
+}
+
+.about p { margin: 0; }
+.about p + p { margin-top: 10px; }
+
+.actions {
+  margin-top: 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.cta { display: grid; gap: 7px; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(214, 51, 108, 0.22);
+}
+
+.btn.primary:active { transform: translateY(1px); }
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.size {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+footer {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+footer p { margin: 0; }
+
+.screens { display: none; }
+
+@media (min-width: 700px) {
+  .wrap { padding-top: 40px; }
+  .titles h1 { font-size: 34px; }
+  .about { padding: 22px 24px; font-size: 16px; }
+}

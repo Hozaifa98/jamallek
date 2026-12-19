@@ -49,18 +49,33 @@ jobs:
         run: flutter --version
       - run: flutter pub get
       - name: Build web
-        run: flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/"
+        run: flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/app/"
       - name: Put the APK on the site
         uses: actions/download-artifact@v4
         with:
           name: jamallek-apk
           path: build/apk
-      - name: Serve the APK at a plain link
+      - name: Assemble the site
         run: |
+          set -e
+          # التطبيق تحت /app/، والصفحة الرئيسية من site/، والأبك في نفس مكانه
+          mv build/web build/app-out
           mkdir -p build/web/app
+          cp -R build/app-out/. build/web/app/
+          cp -R site/. build/web/
           cp build/apk/app-release.apk build/web/app/download.apk
-      - name: Single page fallback
-        run: cp build/web/index.html build/web/404.html
+          cp build/web/app/index.html build/web/app/404.html
+          cp site/index.html build/web/404.html
+          ls -la build/web build/web/app
+      - name: Check the layout before publishing
+        run: |
+          set -e
+          test -f build/web/index.html
+          test -f build/web/app/index.html
+          test -f build/web/app/download.apk
+          grep -q 'app/download.apk' build/web/index.html
+          grep -q '/app/' build/web/app/index.html
+          echo "landing at /, app at /app/, apk at /app/download.apk"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

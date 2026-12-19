@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمالك — وصفات طبيعية من البيت</title>
+<meta name="description" content="تطبيق جمالك: 15 وصفة طبيعية للبشرة والشعر والجسم والبيت، بمكونات من مطبخك، بالعربي.">
+<meta name="theme-color" content="#D6336C">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/mark-192.png">
+<link rel="preload" href="fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSansArabic-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <img class="mark" src="icons/mark-192.png" alt="علامة جمالك" width="56" height="56">
+    <div class="titles">
+      <h1>جمالك</h1>
+      <p class="tag">وصفات طبيعية من البيت للبشرة والشعر والجسم.</p>
+    </div>
+  </header>
+
+  <section class="about" aria-label="التطبيق بيعمل إيه">
+    <p>15 وصفة طبيعية مقسّمة على أربعة أبواب: البشرة، الشعر، الجسم، والبيت.</p>
+    <p>كل وصفة فيها المقادير والخطوات والوقت اللي بتاخده، وتحذير لو فيها حاجة مش مناسبة لنوع بشرتك أو شعرك.</p>
+    <p>دوّري بمكوّن موجود عندك، واحفظي اللي يعجبك في المفضلة.</p>
+  </section>
+
+  <!-- قسم صور التطبيق: ثماني صور بأسلوب المتجر هتتحط هنا.
+       المكان محجوز بقسم مستقل، فإضافته مش هتحتاج أي تغيير في باقي الصفحة. -->
+  <section class="screens" id="screens" aria-label="صور من التطبيق" hidden></section>
+
+  <section class="actions">
+    <div class="cta">
+      <a class="btn primary" href="app/download.apk" download="jamallek.apk">تحميل التطبيق للأندرويد</a>
+      <p class="size" id="apk-size">حوالي 21 ميجا</p>
+    </div>
+    <a class="btn secondary" href="app/">جرّبه في المتصفح</a>
+    <p class="note">
+      الملف تطبيق أندرويد بيتثبّت من برّه متجر جوجل، فممكن الموبايل يحذّرك إن المصدر غير معروف قبل التثبيت.
+      الملف لأجهزة أندرويد الحديثة (64-bit).
+    </p>
+  </section>
+
+  <footer>
+    <p>كل الوصفات للعناية العامة، ولو البشرة ملتهبة أو فيه حساسية اسألي دكتور الأول.</p>
+  </footer>
+
+</main>
+<script>
+  // حجم الملف بيتقرا من الملف نفسه، فمش بيبقى رقم ثابت بيقدم.
+  fetch('app/download.apk', { method: 'HEAD' })
+    .then(function (r) {
+      var n = Number(r.headers.get('content-length'));
+      if (n > 1000000) {
+        document.getElementById('apk-size').textContent = (n / 1048576).toFixed(1) + ' ميجابايت';
+      }
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
