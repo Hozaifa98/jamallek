@@ -46,15 +46,24 @@ class AboutScreen extends StatelessWidget {
                   color: p.ink)),
           const SizedBox(height: 12),
           const _LicenseTile(
-            title: 'الكود الأساسي — morphcook-refined',
+            note: 'الكود اللي التطبيق مبني عليه — morphcook-refined، ترخيص MIT من Cedric Mössner (The Morpheus). نص الترخيص بالإنجليزي زي ما هو:',
+            title: 'morphcook-refined',
             subtitle: 'MIT License · Cedric Mössner (The Morpheus)',
             asset: 'assets/licenses/MORPHCOOK-MIT.txt',
           ),
           const SizedBox(height: 10),
           const _LicenseTile(
-            title: 'الخط — IBM Plex Sans Arabic',
+            note: 'خط IBM Plex Sans Arabic — ترخيص OFL 1.1 من IBM. نص الترخيص بالإنجليزي زي ما هو:',
+            title: 'IBM Plex Sans Arabic',
             subtitle: 'SIL Open Font License 1.1 · IBM Corp.',
             asset: 'assets/licenses/OFL-IBMPlexSansArabic.txt',
+          ),
+          const SizedBox(height: 10),
+          const _LicenseTile(
+            note: 'أيقونة السبراي من Material Symbols — ترخيص Apache 2.0 من Google. نص الترخيص بالإنجليزي زي ما هو:',
+            title: 'Material Symbols',
+            subtitle: 'Apache License 2.0 · Google LLC',
+            asset: 'assets/licenses/APACHE-2.0-MaterialSymbols.txt',
           ),
         ],
       ),
@@ -63,11 +72,13 @@ class AboutScreen extends StatelessWidget {
 }
 
 class _LicenseTile extends StatelessWidget {
+  final String note;
   final String title;
   final String subtitle;
   final String asset;
 
   const _LicenseTile({
+    required this.note,
     required this.title,
     required this.subtitle,
     required this.asset,
@@ -76,7 +87,13 @@ class _LicenseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    return Container(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(note,
+            style: TextStyle(fontSize: 12.5, color: p.ink, height: 1.7)),
+        const SizedBox(height: 6),
+        Container(
       decoration: BoxDecoration(
         color: p.card,
         borderRadius: BorderRadius.circular(16),
@@ -128,6 +145,8 @@ class _LicenseTile extends StatelessWidget {
           ],
         ),
       ),
+        ),
+      ],
     );
   }
 }
