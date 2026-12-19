@@ -132,7 +132,12 @@ class _HomeScreenState extends State<HomeScreen> {
               if (i + 2 < kCategories.length) const SizedBox(height: 12),
             ],
             const SizedBox(height: 24),
-            Row(
+            InkWell(
+              onTap: () => ShellScope.of(context)?.openAllRecipes(),
+              borderRadius: BorderRadius.circular(10),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Flexible(
@@ -151,7 +156,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12.5, color: p.muted)),
                 ),
+                const SizedBox(width: 4),
+                Icon(Icons.chevron_left, size: 18, color: p.muted),
               ],
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             for (final Recipe recipe in shown) ...[
