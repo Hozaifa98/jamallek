@@ -67,7 +67,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 16),
             SafetyNote(text: repo.safety),
             const SizedBox(height: 22),
-            Text('اختاري بابك',
+            Text('اختاري قسمك',
                 style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
