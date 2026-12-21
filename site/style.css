@@ -120,12 +120,6 @@ body {
   font-weight: 600;
 }
 
-.size {
-  margin: 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
 
 .note {
   margin: 0;

@@ -46,12 +46,10 @@
   <section class="actions">
     <div class="cta">
       <a class="btn primary" href="app/download.apk" download="jamallek.apk">تحميل التطبيق للأندرويد</a>
-      <p class="size" id="apk-size">تحميل مباشر</p>
     </div>
     <a class="btn secondary" href="app/">جرّبه في المتصفح</a>
     <p class="note">
       الملف تطبيق أندرويد بيتثبّت من برّه متجر جوجل، فممكن الموبايل يحذّرك إن المصدر غير معروف قبل التثبيت.
-      والملف بيشتغل على أجهزة أندرويد الحديثة (٦٤ بت).
     </p>
   </section>
 
@@ -60,19 +58,5 @@
   </footer>
 
 </main>
-<script>
-  // حجم الملف بيتقرا من الملف نفسه، فمش بيبقى رقم ثابت بيقدم.
-  fetch('app/download.apk', { method: 'HEAD' })
-    .then(function (r) {
-      var n = Number(r.headers.get('content-length'));
-      if (n > 1000000) {
-        var size = (n / 1048576).toFixed(1).replace(/[0-9]/g, function (d) {
-          return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
-        });
-        document.getElementById('apk-size').textContent = size + ' ميجابايت';
-      }
-    })
-    .catch(function () {});
-</script>
 </body>
 </html>
